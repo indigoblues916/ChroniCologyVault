@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHRONICOLOGY | Luxury Streetwear & Bespoke Pieces</title>
+  <script src="https://tailwindcss.com"></script>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian: #070709;
+      --charcoal: #111115;
+      --gold-light: #F3E5AB;
+      --gold-mid: #D4AF37;
+      --gold-dark: #996515;
+    }
+
+    body {
+      background-color: var(--obsidian);
+      color: #F4F4F6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-serif-luxury {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* Realistic Brushed Metallic Gold Text */
+    .text-gold-foil {
+      background: linear-gradient(
+        135deg,
+        #BF953F 0%,
+        #FCF6BA 25%,
+        #B38728 50%,
+        #FBF5B7 75%,
+        #AA771C 100%
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% auto;
+      animation: shine 6s linear infinite;
+    }
+
+    /* Metallic Gold Button */
+    .btn-gold {
+      background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 45%, #B38728 70%, #AA771C 100%);
+      color: #09090B;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.45);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 35px -5px rgba(212, 175, 55, 0.65);
+      filter: brightness(1.06);
+    }
+
+    /* Subtle Gold Hairline Border */
+    .luxury-border {
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      transition: border-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .luxury-border:hover {
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(212, 175, 55, 0.08);
+    }
+
+    /* Ambient Studio Spotlight */
+    .studio-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12) 0%, rgba(7, 7, 9, 0) 65%);
+    }
+
+    @keyframes shine {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070709;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A2A32;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#D4AF37] selection:text-black">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-[#0D0D11] border-b border-white/5 py-2.5 px-4 text-center text-[11px] uppercase tracking-[0.25em] text-zinc-400">
+    Complimentary Insured Express Shipping on Orders Over <span class="text-[#F3E5AB] font-semibold">$250</span> &nbsp;|&nbsp; Limited Small-Batch Releases
+  </div>
+
+  <!-- STICKY LUXURY HEADER -->
+  <header class="sticky top-0 z-40 bg-[#070709]/85 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.2em] text-zinc-300">
+        <a href="#collection" class="hover:text-[#D4AF37] transition">Collections</a>
+        <a href="#footwear" class="hover:text-[#D4AF37] transition">Footwear</a>
+        <a href="#apparel" class="hover:text-[#D4AF37] transition">Apparel</a>
+        <a href="#home-art" class="hover:text-[#D4AF37] transition">Living</a>
+      </nav>
+
+      <!-- Brand Logo -->
+      <a href="#" class="font-serif-luxury text-2xl md:text-3xl font-bold tracking-[0.22em] text-gold-foil">
+        CHRONICOLOGY
+      </a>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-6">
+        <a href="#vip" class="hidden sm:inline-block text-xs uppercase tracking-[0.2em] text-zinc-300 hover:text-[#D4AF37] transition">
+          Private Access
+        </a>
+        <button onclick="toggleCart(true)" class="relative flex items-center gap-2.5 text-xs uppercase tracking-[0.2em] text-white hover:text-[#D4AF37] transition py-2 px-3 border border-white/15 rounded-none">
+          <span>Bag</span>
+          <span id="cart-count" class="bg-[#D4AF37] text-black font-bold text-[10px] w-5 h-5 flex items-center justify-center rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- FULL-SCREEN EDITORIAL HERO -->
+  <section class="relative min-h-[88vh] flex items-center studio-glow border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Left Editorial Copy -->
+      <div class="lg:col-span-6 space-y-8">
+        <div class="inline-flex items-center gap-3 px-3.5 py-1.5 border border-[#D4AF37]/30 bg-[#D4AF37]/5 text-[#F3E5AB] text-[11px] uppercase tracking-[0.28em]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#D4AF37]"></span>
+          Season 04 &mdash; Obsidian &amp; Gold Capsule
+        </div>
+
+        <h1 class="font-serif-luxury text-4xl sm:text-6xl xl:text-7xl font-bold leading-[1.08] tracking-tight text-white">
+          TIME IS <br />
+          <span class="text-gold-foil">LUXURY.</span> <br />
+          WEAR IT.
+        </h1>
+
+        <p class="text-zinc-400 text-base sm:text-lg max-w-xl leading-relaxed font-light">
+          Bespoke heavyweight cut-and-sew garments, gold-studded Italian-inspired silhouettes, and museum-grade statement pieces crafted for those who command the room.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-5 pt-2">
+          <a href="#collection" class="btn-gold px-9 py-4 text-xs uppercase">
+            Explore The Drop
+          </a>
+          <a href="#footwear" class="px-9 py-4 text-xs uppercase tracking-[0.2em] text-white border border-white/20 hover:border-[#D4AF37] hover:text-[#F3E5AB] transition">
+            View Footwear
+          </a>
+        </div>
+
+        <!-- Luxury Trust Pillars -->
+        <div class="grid grid-cols-3 gap-6 pt-8 border-t border-white/10 text-xs">
+          <div>
+            <p class="font-serif-luxury text-lg text-[#F3E5AB] font-semibold">480 GSM</p>
+            <p class="text-zinc-500 mt-1">Heavyweight Fleece</p>
+          </div>
+          <div>
+            <p class="font-serif-luxury text-lg text-[#F3E5AB] font-semibold">24K Finish</p>
+            <p class="text-zinc-500 mt-1">Metallic Gold Hardware</p>
+          </div>
+          <div>
+            <p class="font-serif-luxury text-lg text-[#F3E5AB] font-semibold">Numbered</p>
+            <p class="text-zinc-500 mt-1">Limited Run Pieces</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Hero Showcase -->
+      <div class="lg:col-span-6 relative">
+        <div class="relative aspect-[4/5] max-w-lg mx-auto overflow-hidden luxury-border bg-[#111115] group">
+          <img 
+            src="images/tee-front.jpg" 
+            alt="Chronicology Atomic Time Graphic Tee" 
+            class="w-full h-full object-cover object-center transition duration-700 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#070709] via-transparent to-transparent opacity-80"></div>
+          <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.25em] text-[#D4AF37]">Flagship Piece</p>
+              <h3 class="font-serif-luxury text-xl text-white mt-1">The Oppenheimer "TIME" Tee</h3>
+            </div>
+            <span class="font-serif-luxury text-lg text-[#F3E5AB]">$145</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CURATED CATEGORY FILTER BAR -->
+  <section id="collection" class="max-w-7xl mx-auto px-6 pt-24 pb-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-8">
+      <div>
+        <p class="text-xs uppercase tracking-[0.3em] text-[#D4AF37]">The Catalog</p>
+        <h2 class="font-serif-luxury text-3xl sm:text-5xl font-bold text-white mt-2">Signature Pieces</h2>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap gap-2" id="filter-buttons">
+        <button onclick="filterProducts('all')" class="filter-btn active px-5 py-2.5 text-xs uppercase tracking-[0.2em] border border-[#D4AF37] bg-[#D4AF37]/15 text-[#F3E5AB]">
+          All Pieces (9)
+        </button>
+        <button onclick="filterProducts('footwear')" class="filter-btn px-5 py-2.5 text-xs uppercase tracking-[0.2em] border border-white/15 text-zinc-400 hover:border-white/40 hover:text-white transition">
+          Footwear
+        </button>
+        <button onclick="filterProducts('apparel')" class="filter-btn px-5 py-2.5 text-xs uppercase tracking-[0.2em] border border-white/15 text-zinc-400 hover:border-white/40 hover:text-white transition">
+          Apparel
+        </button>
+        <button onclick="filterProducts('living')" class="filter-btn px-5 py-2.5 text-xs uppercase tracking-[0.2em] border border-white/15 text-zinc-400 hover:border-white/40 hover:text-white transition">
+          Home &amp; Art
+        </button>
+      </div>
+    </div>
+
+    <!-- E-COMMERCE PRODUCT GRID -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+      <!-- Populated dynamically via JS below so cart & quick-view work seamlessly -->
+    </div>
+  </section>
+
+  <!-- EDITORIAL SPLIT SHOWCASE: BESPOKE FOOTWEAR -->
+  <section id="footwear" class="py-24 bg-[#0B0B0E] border-y border-white/10 mt-16">
