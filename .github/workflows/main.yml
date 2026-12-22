@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChroniCology Vault | Custom Luxury, Diamond Mahjong, Blackjack 21 &amp; Farkle</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0e1628;
+      --gold: #f5c542;
+      --green: #39ff88;
+      --blue: #2ea8ff;
+      --orange: #ff9436;
+      --purple: #9b6dff;
+      --text: #f5f7ff;
+      --muted: #b7c2dc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(46, 168, 255, 0.2), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(57, 255, 136, 0.16), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(155, 109, 255, 0.18), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 96px;
+    }
+    .marquee {
+      overflow: hidden;
+      white-space: nowrap;
+      background: linear-gradient(90deg, #10213d, #16332c, #241942, #10213d);
+      border-bottom: 1px solid rgba(245, 197, 66, 0.45);
+      padding: 8px 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+    }
+    .marquee span {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scroll 24s linear infinite;
+    }
+    @keyframes scroll { to { transform: translateX(-100%); } }
+    header {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      font-family: "Cinzel Decorative", Georgia, serif;
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      background: linear-gradient(90deg, var(--gold), var(--green), var(--blue), var(--orange));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    nav a, .btn {
+      text-decoration: none;
+      border: 1px solid rgba(245, 197, 66, 0.55);
+      background: rgba(14, 22, 40, 0.92);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--green), var(--blue), var(--orange));
+      color: #061018;
+      border: none;
+      font-weight: 700;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+    .hero {
+      padding: 34px 26px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(16, 28, 52, 0.95), rgba(14, 38, 34, 0.9));
+      border: 1px solid rgba(57, 255, 136, 0.35);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      margin-bottom: 26px;
+    }
+    .hero h1 {
+      font-family: "Cinzel Decorative", Georgia, serif;
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      margin-bottom: 10px;
+    }
+    .hero p { color: var(--muted); max-width: 65ch; margin-bottom: 16px; }
+    h2 {
+      font-family: "Cinzel Decorative", Georgia, serif;
+      font-size: 1.38rem;
+      color: var(--gold);
+      margin: 26px 0 10px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .filters button.active {
+      background: linear-gradient(90deg, var(--gold), var(--orange));
+      color: #09101c;
+      border: none;
+    }
+    .carousel {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 16px;
+    }
+    .card, .panel {
+      background: var(--card);
+      border: 1px solid rgba(46, 168, 255, 0.32);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .card { display: flex; flex-direction: column; gap: 10px; }
+    .panel { border-color: rgba(155, 109, 255, 0.4); margin-top: 14px; }
+    .art {
+      height: 140px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 12px;
+      font-weight: 700;
+      background: linear-gradient(135deg, rgba(46, 168, 255, 0.25), rgba(57, 255, 136, 0.2), rgba(155, 109, 255, 0.25));
+      border: 1px solid rgba(245, 197, 66, 0.35);
+    }
+    .price { color: var(--green); font-weight: 700; font-size: 1.05rem; }
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+    .stats { display: flex; flex-wrap: wrap; gap: 14px; }
+    .stats strong { color: var(--green); }
+    .mj-board {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 16px;
+      background: radial-gradient(circle at center, rgba(46, 168, 255, 0.14), rgba(7, 11, 20, 0.92));
+      border: 1px solid rgba(46, 168, 255, 0.35);
+    }
+    .mj-tile {
+      min-height: 74px;
+      border-radius: 14px;
+      border: 2px solid rgba(245, 197, 66, 0.55);
+      background: linear-gradient(160deg, #1b2848, #0f182e 65%, #091020);
+      box-shadow: 0 5px 0 #050912, 0 8px 18px rgba(0, 0, 0, 0.45);
+      color: var(--text);
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .mj-tile .icon { font-size: 1.4rem; line-height: 1; }
+    .mj-tile .label { font-size: 0.7rem; letter-spacing: 0.04em; color: var(--gold); }
+    .mj-tile.locked { opacity: 0.48; cursor: not-allowed; border-color: rgba(183, 194, 220, 0.25); }
+    .mj-tile.selected { border-color: var(--blue); box-shadow: 0 0 22px rgba(46, 168, 255, 0.75); }
+    .mj-tile.hint { border-color: var(--green); box-shadow: 0 0 22px rgba(57, 255, 136, 0.75); }
+    .mj-tile.cleared { visibility: hidden; pointer-events: none; }
+    .hand-row, .dice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-height: 74px;
+      margin: 8px 0 12px;
+      align-items: center;
+    }
+    .playing-card {
+      width: 58px;
+      height: 82px;
+      border-radius: 10px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(160deg, #f8fbff, #dce7ff);
+      color: #0b1220;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+    }
+    .playing-card.red { color: #c42847; }
+    .playing-card.hidden {
+      background: linear-gradient(145deg, #1b2c52, #261945);
+      color: var(--gold);
+    }
+    .die {
+      width: 66px;
+      height: 66px;
+      border-radius: 14px;
+      border: 2px solid rgba(245, 197, 66, 0.65);
+      background: linear-gradient(155deg, #18294d, #0c1428);
+      color: var(--text);
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .die .face { font-size: 1.45rem; line-height: 1; }
+    .die .sub { font-size: 0.66rem; color: var(--gold); margin-top: 2px; }
+    .die.picked {
+      border-color: var(--green);
+      box-shadow: 0 0 18px rgba(57, 255, 136, 0.7);
+      transform: translateY(-2px);
+    }
+    .die.banked {
+      opacity: 0.4;
+      border-color: var(--blue);
+      cursor: default;
+    }
+    .status-msg {
+      margin-top: 8px;
+      min-height: 1.4em;
+      font-size: 0.9rem;
+      color: var(--blue);
+      font-weight: 600;
+    }
+    .player {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      max-width: 1120px;
+      margin: 0 auto;
+      background: rgba(10, 16, 30, 0.96);
+      border: 1px solid rgba(245, 197, 66, 0.55);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    dialog {
+      margin: auto;
+      background: #0d1526;
+      color: var(--text);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 20px;
+      width: min(92vw, 460px);
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+    label { display: block; font-size: 0.88rem; margin: 10px 0 4px; color: var(--muted); }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(46, 168, 255, 0.45);
+      background: #070c17;
+      color: var(--text);
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+  </style>
+</head>
+<body>
+  <div class="marquee">
+    <span>CHRONI-COLOGY VAULT • DIAMOND MAHJONG • BLACKJACK 21 • DIAMOND CHRONIC FARKLE • 100% CUSTOM APPAREL, HOME, PETS &amp; KIDS •</span>
+  </div>
+
+  <header>
+    <div class="brand">ChroniCology Vault</div>
+    <nav>
+      <a href="#shop">Shop</a>
+      <a href="#mahjong">Mahjong</a>
+      <a href="#blackjack">Blackjack 21</a>
+      <a href="#farkle">Diamond Farkle</a>
+      <button class="btn" id="openCustom">Customize</button>
+      <button class="btn btn-primary" id="openBag">Bag (<span id="bagCount">0</span>)</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Comfort, Bling &amp; Cosmic Drip</h1>
+      <p>Custom luxury apparel, plush rugs, bedding, curtains, pet gear, and kids sets in crisp 3D gold, diamond, sapphire, leaf, mushroom, and friendly UFO styles—paired with three playable Vault games sharing one live points bankroll.</p>
+      <div class="row">
+        <span style="color:var(--gold); font-weight:700;">Shared Vault Bankroll: <span id="globalPoints" style="color:var(--green);">1000</span> pts</span>
+        <button class="btn" id="heroCustom">Upload Your Art / Font Note</button>
+      </div>
+    </section>
+
+    <section id="shop">
+      <h2>Vault Collection</h2>
+      <div class="filters" id="filters"></div>
+      <div class="carousel" id="catalog"></div>
+    </section>
+
+    <section id="mahjong">
+      <h2>Diamond &amp; Bling Mahjong</h2>
+      <div class="panel">
+        <div class="hud">
+          <div class="stats">
+            <span>Level: <strong id="mjLevel">1</strong> / 10</span>
+            <span>Pairs Left: <strong id="mjPairs">0</strong></span>
+          </div>
+          <div class="row" style="margin-top:0;">
+            <button class="btn" id="mjHint">Hint</button>
+            <button class="btn" id="mjShuffle">Shuffle</button>
+            <button class="btn btn-primary" id="mjRestart">Restart Level</button>
+          </div>
+        </div>
+        <p style="color:var(--muted); font-size:0.88rem; margin-bottom:10px;">Match two glowing tiles with an open left or right edge for <strong>+250 Vault Points</strong> per pair.</p>
+        <div class="mj-board" id="mjBoard"></div>
+        <div class="status-msg" id="mjMsg"></div>
+      </div>
+    </section>
+
+    <section id="blackjack">
+      <h2>Vault Blackjack 21</h2>
+      <div class="panel">
+        <div class="hud">
+          <div class="stats">
+            <span>Bet: <strong id="bjBetLabel">100</strong> pts</span>
+            <span>Dealer: <strong id="bjDealerTotal">0</strong></span>
+            <span>You: <strong id="bjPlayerTotal">0</strong></span>
+          </div>
+          <div class="row" style="margin-top:0;">
+            <select id="bjBet" style="width:auto;">
+              <option value="50">Bet 50</option>
+              <option value="100" selected>Bet 100</option>
+              <option value="250">Bet 250</option>
+              <option value="500">Bet 500</option>
+            </select>
+            <button class="btn btn-primary" id="bjDeal">Deal</button>
+            <button class="btn" id="bjHit" disabled>Hit</button>
+            <button class="btn" id="bjStand" disabled>Stand</button>
+            <button class="btn" id="bjDouble" disabled>Double</button>
+          </div>
+        </div>
+        <div style="font-size:0.85rem; color:var(--muted);">Dealer Hand</div>
+        <div class="hand-row" id="bjDealerHand"></div>
+        <div style="font-size:0.85rem; color:var(--muted);">Your Hand</div>
+        <div class="hand-row" id="bjPlayerHand"></div>
+        <div class="status-msg" id="bjMsg">Place your Vault Points bet and click Deal.</div>
+      </div>
+    </section>
+
+    <section id="farkle">
+      <h2>Diamond Chronic Farkle</h2>
+      <div class="panel">
+        <div class="hud">
+          <div class="stats">
+            <span>Turn Score: <strong id="fkTurn">0</strong></span>
+            <span>Selected Score: <strong id="fkSelected">0</strong></span>
+            <span>Target: <strong>5,000</strong></span>
+          </div>
+          <div class="row" style="margin-top:0;">
+            <button class="btn btn-primary" id="fkRoll">Roll Dice</button>
+            <button class="btn" id="fkKeep" disabled>Keep Selected</button>
+            <button class="btn" id="fkBank" disabled>Bank Points</button>
+            <button class="btn" id="fkReset">New Game</button>
+          </div>
+        </div>
+        <p style="color:var(--muted); font-size:0.86rem;">1 = <strong>100</strong> (Diamond), 5 = <strong>50</strong> (Chronic Leaf), three of a kind = face x <strong>100</strong> (three 1s = <strong>1,000</strong>), straight 1-6 = <strong>1,500</strong>, three pairs = <strong>1,500</strong>. Clear all 6 dice for Hot Dice.</p>
+        <div class="dice-row" id="fkDice"></div>
+        <div class="status-msg" id="fkMsg">Click Roll Dice to roll 6 Diamond Chronic dice.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Wish List &amp; Drop Ideas</h2>
+      <div class="panel">
+        <form id="wishForm">
+          <label for="wishText">What custom item should drop next?</label>
+          <input id="wishText" required placeholder="Sapphire diamond fleece hoodie..." />
+          <div class="row">
+            <button class="btn btn-primary" type="submit">Save Idea</button>
+          </div>
+          <p id="wishStatus" style="color:var(--green); margin-top:8px; font-size:0.9rem;"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="player">
+    <div>
+      <strong id="trackName">Orchestral Vault Beat 01</strong>
+      <div style="font-size:0.8rem; color:var(--muted);">Built-in demo synth • Swap with your own .mp3 anytime</div>
+    </div>
+    <div class="row" style="margin-top:0;">
+      <button class="btn btn-primary" id="playPause">Play</button>
+      <button class="btn" id="skipTrack">Skip</button>
+      <button class="btn" id="muteTrack">Mute</button>
+    </div>
+  </div>
+
+  <dialog id="customModal">
+    <h3>Customize Your Order</h3>
+    <form id="customForm">
+      <label for="customItem">Item</label>
+      <input id="customItem" value="Custom Varsity Jacket" required />
+      <label for="customNote">Colors, lettering, or motif notes</label>
+      <textarea id="customNote" rows="3" placeholder="Gold & sapphire drip, Chancery initials, glowing leaves and UFOs"></textarea>
+      <label for="customFile">Preview graphic or font file (optional)</label>
+      <input id="customFile" type="file" accept=".png,.jpg,.jpeg,.gif,.mp3,.ttf,.otf,.woff2" />
+      <div class="row">
+        <button class="btn btn-primary" type="submit">Add Custom Request</button>
+        <button class="btn" type="button" id="closeCustom">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="bagModal">
+    <h3>Your Vault Bag</h3>
+    <div id="bagItems" style="margin:12px 0; color:var(--muted);">Your bag is empty.</div>
+    <p style="font-size:0.88rem; color:var(--gold);">Direct Cash App checkout: replace <strong>$YourCashtag</strong> inside the script before launch.</p>
+    <div class="row">
+      <button class="btn btn-primary" id="copyOrder">Copy Order Summary</button>
+      <button class="btn" id="closeBag">Close</button>
+    </div>
+  </dialog>
+
+  <script>
+    let vaultPoints = 1000;
+    const globalPointsEl = document.getElementById("globalPoints");
+    function setVaultPoints(val) {
+      vaultPoints = Math.max(0, val);
+      globalPointsEl.textContent = vaultPoints;
+    }
+
+    const PRODUCTS = [
+      { name: "Emerald Drip Varsity Jacket", cat: "Apparel", price: 185, art: "3D Gold & Sapphire Varsity" },
+      { name: "Cosmic Leaf Plush Rug", cat: "Home & Rugs", price: 140, art: "Blacklight Plush Rug" },
+      { name: "Diamond UFO Luxury Bedding", cat: "Bedding & Curtains", price: 210, art: "Sapphire & Emerald Set" },
+      { name: "Glowing Shroom Drape Curtains", cat: "Bedding & Curtains", price: 95, art: "UV-Bright Window Panels" },
+      { name: "Vault Star Pet Bandana & Bed", cat: "Pets", price: 68, art: "Cozy Bling Pet Gear" },
+      { name: "Happy Orbit Kids Fleece Set", cat: "Kids", price: 74, art: "Friendly UFO & Stars" }
+    ];
+    const cats = ["All", ...new Set(PRODUCTS.map(p => p.cat))];
+    const bag = [];
+    let activeCat = "All";
+
+    const filtersEl = document.getElementById("filters");
+    const catalogEl = document.getElementById("catalog");
+
+    function renderFilters() {
+      filtersEl.innerHTML = "";
+      cats.forEach(c => {
+        const b = document.createElement("button");
+        b.className = "btn" + (c === activeCat ? " active" : "");
+        b.textContent = c;
+        b.onclick = () => { activeCat = c; renderFilters(); renderCatalog(); };
+        filtersEl.appendChild(b);
+      });
+    }
+
+    function renderCatalog() {
+      catalogEl.innerHTML = "";
+      PRODUCTS.filter(p => activeCat === "All" || p.cat === activeCat).forEach(p => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="art">${p.art}</div>
+          <strong>${p.name}</strong>
+          <span style="color:var(--muted); font-size:0.85rem;">${p.cat} • Full custom options</span>
+          <span class="price">$${p.price}</span>
+        `;
+        const add = document.createElement("button");
+        add.className = "btn btn-primary";
+        add.textContent = "Add to Bag";
+        add.onclick = () => { bag.push(`${p.name} ($${p.price})`); updateBag(); };
+        card.appendChild(add);
+        catalogEl.appendChild(card);
+      });
+    }
+
+    function updateBag() {
+      document.getElementById("bagCount").textContent = bag.length;
+      document.getElementById("bagItems").innerHTML = bag.length
+        ? bag.map(item => `<div>• ${item}</div>`).join("")
+        : "Your bag is empty.";
+    }
+
+    const customModal = document.getElementById("customModal");
+    const bagModal = document.getElementById("bagModal");
+    document.getElementById("openCustom").onclick = () => customModal.showModal();
+    document.getElementById("heroCustom").onclick = () => customModal.showModal();
+    document.getElementById("closeCustom").onclick = () => customModal.close();
+    document.getElementById("openBag").onclick = () => { updateBag(); bagModal.showModal(); };
+    document.getElementById("closeBag").onclick = () => bagModal.close();
+
+    document.getElementById("customForm").onsubmit = e => {
+      e.preventDefault();
+      const item = document.getElementById("customItem").value.trim();
+      const note = document.getElementById("customNote").value.trim() || "Standard Vault glow";
+      bag.push(`Custom: ${item} — ${note}`);
+      updateBag();
+      customModal.close();
+    };
+
+    document.getElementById("copyOrder").onclick = () => {
+      const text = `ChroniCology Vault Order (Cash App: $YourCashtag)\n` + bag.join("\n");
+      navigator.clipboard?.writeText(text);
+      alert("Order summary copied.");
+    };
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    /* 1. Diamond & Bling Mahjong */
+    const TILE_SET = [
+      { id: "diamond", icon: "💎", label: "DIAMOND" },
+      { id: "crown", icon: "👑", label: "CROWN" },
+      { id: "bolt", icon: "⚡", label: "BOLT" },
+      { id: "sapphire", icon: "🔷", label: "SAPPHIRE" },
+      { id: "leaf", icon: "🌿", label: "LEAF" },
+      { id: "shroom", icon: "🍄", label: "SHROOM" },
+      { id: "ufo", icon: "🛸", label: "UFO" },
+      { id: "gold", icon: "✨", label: "GOLD" }
+    ];
+    let mjLevel = 1, mjCols = 4, mjTiles = [], selectedIdx = null, hintPair = [];
+    const mjBoardEl = document.getElementById("mjBoard");
+    const mjLevelEl = document.getElementById("mjLevel");
+    const mjPairsEl = document.getElementById("mjPairs");
+    const mjMsgEl = document.getElementById("mjMsg");
+
+    function setupLevel(level) {
+      mjLevel = level;
+      selectedIdx = null;
+      hintPair = [];
+      mjCols = level <= 2 ? 4 : level <= 6 ? 6 : 8;
+      const rows = level === 1 ? 3 : 4;
+      const deck = [];
+      for (let i = 0; i < (mjCols * rows) / 2; i++) {
+        const t = TILE_SET[i % TILE_SET.length];
+        deck.push({ ...t, cleared: false }, { ...t, cleared: false });
+      }
+      mjTiles = shuffleArray(deck);
+      mjMsgEl.textContent = `Level ${mjLevel} ready — match two open tiles.`;
+      renderBoard();
+    }
+
+    function isTileOpen(idx) {
+      if (mjTiles[idx].cleared) return false;
+      const col = idx % mjCols;
+      const leftBlocked = col > 0 && !mjTiles[idx - 1].cleared;
+      const rightBlocked = col < mjCols - 1 && !mjTiles[idx + 1].cleared;
+      return !leftBlocked || !rightBlocked;
+    }
+
+    function findAvailablePair() {
+      const open = mjTiles.map((t, idx) => ({ t, idx })).filter(({ idx }) => isTileOpen(idx));
+      for (let i = 0; i < open.length; i++) {
+        for (let j = i + 1; j < open.length; j++) {
+          if (open[i].t.id === open[j].t.id) return [open[i].idx, open[j].idx];
+        }
+      }
+      return null;
+    }
+
+    function renderBoard() {
+      mjBoardEl.style.gridTemplateColumns = `repeat(${mjCols}, minmax(68px, 1fr))`;
+      mjBoardEl.innerHTML = "";
+      mjLevelEl.textContent = mjLevel;
+      mjPairsEl.textContent = mjTiles.filter(t => !t.cleared).length / 2;
+      mjTiles.forEach((tile, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const open = isTileOpen(idx);
+        btn.className = "mj-tile"
+          + (tile.cleared ? " cleared" : "")
+          + (!tile.cleared && !open ? " locked" : "")
+          + (selectedIdx === idx ? " selected" : "")
+          + (hintPair.includes(idx) ? " hint" : "");
+        btn.innerHTML = `<span class="icon">${tile.icon}</span><span class="label">${tile.label}</span>`;
+        btn.onclick = () => onTileClick(idx);
+        mjBoardEl.appendChild(btn);
+      });
+    }
+
+    function onTileClick(idx) {
+      if (!isTileOpen(idx)) {
+        mjMsgEl.textContent = "That tile is boxed in — clear a side neighbor first.";
+        return;
+      }
+      hintPair = [];
+      if (selectedIdx === null) {
+        selectedIdx = idx;
+        mjMsgEl.textContent = `Selected ${mjTiles[idx].label}. Pick its match.`;
+        renderBoard();
+        return;
+      }
+      if (selectedIdx === idx) { selectedIdx = null; renderBoard(); return; }
+      if (mjTiles[selectedIdx].id === mjTiles[idx].id) {
+        mjTiles[selectedIdx].cleared = true;
+        mjTiles[idx].cleared = true;
+        setVaultPoints(vaultPoints + 250);
+        const label = mjTiles[idx].label;
+        selectedIdx = null;
+        if (mjTiles.filter(t => !t.cleared).length === 0) {
+          mjMsgEl.textContent = mjLevel < 10 ? `Board cleared! Advancing to Level ${mjLevel + 1}.` : "All 10 Mahjong levels cleared!";
+          if (mjLevel < 10) setTimeout(() => setupLevel(mjLevel + 1), 850);
+        } else if (!findAvailablePair()) {
+          reshuffleRemaining();
+          mjMsgEl.textContent = `Matched ${label} (+250)! Auto-shuffled remaining tiles.`;
+        } else {
+          mjMsgEl.textContent = `Matched ${label}! +250 Vault Points.`;
+        }
+      } else {
+        selectedIdx = idx;
+        mjMsgEl.textContent = `Switched selection to ${mjTiles[idx].label}.`;
+      }
+      renderBoard();
+    }
+
+    function reshuffleRemaining() {
+      const slots = [], pool = [];
+      mjTiles.forEach((t, idx) => {
+        if (!t.cleared) { slots.push(idx); pool.push({ id: t.id, icon: t.icon, label: t.label, cleared: false }); }
+      });
+      shuffleArray(pool);
+      slots.forEach((slot, i) => { mjTiles[slot] = pool[i]; });
+      selectedIdx = null;
+      hintPair = [];
+    }
+
+    document.getElementById("mjShuffle").onclick = () => { reshuffleRemaining(); mjMsgEl.textContent = "Shuffled tiles."; renderBoard(); };
+    document.getElementById("mjHint").onclick = () => {
+      const pair = findAvailablePair();
+      if (pair) { hintPair = pair; mjMsgEl.textContent = `Match the glowing ${mjTiles[pair[0]].label} tiles.`; }
+      else { reshuffleRemaining(); mjMsgEl.textContent = "No open pairs left — shuffled board."; }
+      renderBoard();
+    };
+    document.getElementById("mjRestart").onclick = () => setupLevel(mjLevel);
+
+    /* 2. Vault Blackjack 21 */
+    const SUITS = ["♠", "♥", "♦", "♣"];
+    const RANKS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
+    let bjDeck = [], bjPlayer = [], bjDealer = [], bjActive = false, bjBet = 100;
+    const bjBetEl = document.getElementById("bjBet");
+    const bjBetLabelEl = document.getElementById("bjBetLabel");
+    const bjDealerHandEl = document.getElementById("bjDealerHand");
+    const bjPlayerHandEl = document.getElementById("bjPlayerHand");
+    const bjDealerTotalEl = document.getElementById("bjDealerTotal");
+    const bjPlayerTotalEl = document.getElementById("bjPlayerTotal");
+    const bjMsgEl = document.getElementById("bjMsg");
+    const bjHitBtn = document.getElementById("bjHit");
+    const bjStandBtn = document.getElementById("bjStand");
+    const bjDoubleBtn = document.getElementById("bjDouble");
+
+    function buildDeck() {
+      const d = [];
+      SUITS.forEach(s => RANKS.forEach(r => d.push({ r, s })));
+      return shuffleArray(d);
+    }
+    function handValue(cards) {
+      let total = 0, aces = 0;
+      cards.forEach(c => {
+        if (c.r === "A") { total += 11; aces++; }
+        else if (["J", "Q", "K"].includes(c.r)) total += 10;
+        else total += Number(c.r);
+      });
+      while (total > 21 && aces > 0) { total -= 10; aces--; }
+      return total;
+    }
+    function renderCardEl(c, hide) {
+      const el = document.createElement("div");
+      const isRed = c.s === "♥" || c.s === "♦";
+      el.className = "playing-card" + (hide ? " hidden" : isRed ? " red" : "");
+      el.textContent = hide ? "◆" : `${c.r}${c.s}`;
+      return el;
+    }
+    function renderBlackjack(revealDealer) {
+      bjDealerHandEl.innerHTML = "";
+      bjPlayerHandEl.innerHTML = "";
+      bjDealer.forEach((c, idx) => bjDealerHandEl.appendChild(renderCardEl(c, !revealDealer && idx === 1)));
+      bjPlayer.forEach(c => bjPlayerHandEl.appendChild(renderCardEl(c, false)));
+      bjDealerTotalEl.textContent = revealDealer ? handValue(bjDealer) : (bjDealer.length ? handValue([bjDealer[0]]) : 0);
+      bjPlayerTotalEl.textContent = bjPlayer.length ? handValue(bjPlayer) : 0;
+      bjHitBtn.disabled = !bjActive;
+      bjStandBtn.disabled = !bjActive;
+      bjDoubleBtn.disabled = !(bjActive && bjPlayer.length === 2 && vaultPoints >= bjBet);
+    }
+    function finishBlackjack(msg, payout) {
+      bjActive = false;
+      if (payout > 0) setVaultPoints(vaultPoints + payout);
+      bjMsgEl.textContent = msg;
+      renderBlackjack(true);
+    }
+    bjBetEl.onchange = () => { bjBetLabelEl.textContent = bjBetEl.value; };
+    document.getElementById("bjDeal").onclick = () => {
+      bjBet = Number(bjBetEl.value);
+      if (vaultPoints < bjBet) {
+        bjMsgEl.textContent = "Not enough Vault Points for that bet — match Mahjong pairs or bank Farkle points.";
+        return;
+      }
+      setVaultPoints(vaultPoints - bjBet);
+      if (bjDeck.length < 15) bjDeck = buildDeck();
+      bjPlayer = [bjDeck.pop(), bjDeck.pop()];
+      bjDealer = [bjDeck.pop(), bjDeck.pop()];
+      bjActive = true;
+      const pv = handValue(bjPlayer), dv = handValue(bjDealer);
+      if (pv === 21 && dv === 21) finishBlackjack("Push! Both hit Blackjack 21.", bjBet);
+      else if (pv === 21) finishBlackjack(`Blackjack 21! Won ${Math.round(bjBet * 2.5)} Vault Points.`, Math.round(bjBet * 2.5));
+      else { bjMsgEl.textContent = "Hit, Stand, or Double Down."; renderBlackjack(false); }
+    };
+    bjHitBtn.onclick = () => {
+      if (!bjActive) return;
+      bjPlayer.push(bjDeck.pop());
+      if (handValue(bjPlayer) > 21) finishBlackjack("Bust! Dealer takes this hand.", 0);
+      else renderBlackjack(false);
+    };
+    bjStandBtn.onclick = () => {
+      if (!bjActive) return;
+      while (handValue(bjDealer) < 17) bjDealer.push(bjDeck.pop());
+      const pv = handValue(bjPlayer), dv = handValue(bjDealer);
+      if (dv > 21 || pv > dv) finishBlackjack(`You win! +${bjBet * 2} Vault Points returned.`, bjBet * 2);
+      else if (pv === dv) finishBlackjack("Push! Your bet is returned.", bjBet);
+      else finishBlackjack("Dealer wins this hand.", 0);
+    };
+    bjDoubleBtn.onclick = () => {
+      if (!bjActive || bjPlayer.length !== 2 || vaultPoints < bjBet) return;
+      setVaultPoints(vaultPoints - bjBet);
+      bjBet *= 2;
+      bjPlayer.push(bjDeck.pop());
+      if (handValue(bjPlayer) > 21) finishBlackjack("Bust on Double Down!", 0);
+      else bjStandBtn.onclick();
+    };
+
+    /* 3. Diamond Chronic Farkle */
+    const DIE_FACES = { 1: "💎", 2: "2", 3: "3", 4: "4", 5: "🌿", 6: "6" };
+    let fkDice = Array.from({ length: 6 }, () => ({ val: 1, banked: false, picked: false }));
+    let fkTurn = 0, fkRolled = false;
+    const fkDiceEl = document.getElementById("fkDice");
+    const fkTurnEl = document.getElementById("fkTurn");
+    const fkSelectedEl = document.getElementById("fkSelected");
+    const fkMsgEl = document.getElementById("fkMsg");
+    const fkRollBtn = document.getElementById("fkRoll");
+    const fkKeepBtn = document.getElementById("fkKeep");
+    const fkBankBtn = document.getElementById("fkBank");
+
+    function scoreFarkleSelection(values) {
+      if (!values.length) return { points: 0, valid: false };
+      const counts = [0, 0, 0, 0, 0, 0, 0];
+      values.forEach(v => counts[v]++);
+      if (values.length === 6 && [1, 2, 3, 4, 5, 6].every(v => counts[v] === 1)) {
+        return { points: 1500, valid: true };
+      }
+      if (values.length === 6 && counts.filter(c => c === 2).length === 3) {
+        return { points: 1500, valid: true };
+      }
+      let pts = 0, used = 0;
+      for (let face = 1; face <= 6; face++) {
+        let c = counts[face];
+        if (c >= 3) {
+          pts += (face === 1 ? 1000 : face * 100) * Math.pow(2, c - 3);
+          used += c;
+          c = 0;
+        }
+        if (face === 1 && c > 0) { pts += c * 100; used += c; }
+        else if (face === 5 && c > 0) { pts += c * 50; used += c; }
+      }
+      return { points: pts, valid: used === values.length && pts > 0 };
+    }
+
+    function hasAnyScoringCombo(activeVals) {
+      if (activeVals.includes(1) || activeVals.includes(5)) return true;
+      const counts = [0, 0, 0, 0, 0, 0, 0];
+      activeVals.forEach(v => counts[v]++);
+      if (counts.some(c => c >= 3)) return true;
+      if (activeVals.length === 6 && [1, 2, 3, 4, 5, 6].every(v => counts[v] === 1)) return true;
+      if (activeVals.length === 6 && counts.filter(c => c === 2).length === 3) return true;
+      return false;
+    }
+
+    function renderFarkle() {
+      fkDiceEl.innerHTML = "";
+      fkDice.forEach((d, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "die" + (d.banked ? " banked" : "") + (d.picked ? " picked" : "");
+        const tag = d.val === 1 ? "100" : d.val === 5 ? "50" : `${d.val}`;
+        b.innerHTML = `<span class="face">${DIE_FACES[d.val]}</span><span class="sub">${tag}</span>`;
+        b.disabled = !fkRolled || d.banked;
+        b.onclick = () => {
+          d.picked = !d.picked;
+          renderFarkle();
+        };
+        fkDiceEl.appendChild(b);
+      });
+      const pickedVals = fkDice.filter(d => d.picked && !d.banked).map(d => d.val);
+      const check = scoreFarkleSelection(pickedVals);
+      fkTurnEl.textContent = fkTurn;
+      fkSelectedEl.textContent = check.valid ? check.points : 0;
+      fkKeepBtn.disabled = !check.valid;
+      fkBankBtn.disabled = fkTurn <= 0 || pickedVals.length > 0;
+      fkRollBtn.disabled = fkRolled && fkDice.some(d => !d.banked);
+    }
+
+    function resetDiceFresh() {
+      fkDice = Array.from({ length: 6 }, () => ({ val: 1, banked: false, picked: false }));
+      fkRolled = false;
+    }
+
+    fkRollBtn.onclick = () => {
+      if (fkDice.every(d => d.banked)) resetDiceFresh();
+      fkDice.forEach(d => {
+        if (!d.banked) {
+          d.val = 1 + Math.floor(Math.random() * 6);
+          d.picked = false;
+        }
+      });
+      fkRolled = true;
+      const openVals = fkDice.filter(d => !d.banked).map(d => d.val);
+      if (!hasAnyScoringCombo(openVals)) {
+        fkTurn = 0;
+        resetDiceFresh();
+        fkMsgEl.textContent = "Farkle! No scoring dice on that roll — turn points cleared. Roll again.";
+      } else {
+        fkMsgEl.textContent = "Tap scoring dice (💎 1s, 🌿 5s, triples, straight, or 3 pairs), then Keep Selected.";
+      }
+      renderFarkle();
+    };
+
+    fkKeepBtn.onclick = () => {
+      const pickedVals = fkDice.filter(d => d.picked && !d.banked).map(d => d.val);
+      const res = scoreFarkleSelection(pickedVals);
+      if (!res.valid) return;
+      fkTurn += res.points;
+      fkDice.forEach(d => { if (d.picked) { d.banked = true; d.picked = false; } });
+      fkRolled = false;
+      if (fkDice.every(d => d.banked)) {
+        resetDiceFresh();
+        fkMsgEl.textContent = `Hot Dice! +${res.points} added (Turn: ${fkTurn}). Roll all 6 dice or Bank Points.`;
+      } else {
+        fkMsgEl.textContent = `Kept +${res.points} (Turn: ${fkTurn}). Roll remaining dice or Bank Points.`;
+      }
+      renderFarkle();
+    };
+
+    fkBankBtn.onclick = () => {
+      setVaultPoints(vaultPoints + fkTurn);
+      fkMsgEl.textContent = `Banked +${fkTurn} Vault Points into your shared bankroll!`;
+      fkTurn = 0;
+      resetDiceFresh();
+      renderFarkle();
+    };
+
+    document.getElementById("fkReset").onclick = () => {
+      fkTurn = 0;
+      resetDiceFresh();
+      fkMsgEl.textContent = "Fresh Farkle rack ready — click Roll Dice.";
+      renderFarkle();
+    };
+
+    document.getElementById("wishForm").onsubmit = e => {
+      e.preventDefault();
+      const val = document.getElementById("wishText").value.trim();
+      document.getElementById("wishStatus").textContent = `Saved idea: "${val}"`;
+      e.target.reset();
+    };
+
+    const tracks = [
+      { name: "Orchestral Vault Beat 01", notes: [220, 261.63, 329.63, 392] },
+      { name: "Sapphire Strings Loop 02", notes: [196, 246.94, 293.66, 392] }
+    ];
+    let trackIdx = 0, playing = false, muted = false, timer = null, step = 0, audioCtx = null;
+
+    function playStep() {
+      if (!playing || muted) return;
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = tracks[trackIdx].notes[step % 4];
+      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.38);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.4);
+      step++;
+    }
+
+    document.getElementById("playPause").onclick = e => {
+      playing = !playing;
+      e.target.textContent = playing ? "Pause" : "Play";
+      clearInterval(timer);
+      if (playing) { playStep(); timer = setInterval(playStep, 450); }
+    };
+    document.getElementById("skipTrack").onclick = () => {
+      trackIdx = (trackIdx + 1) % tracks.length;
+      document.getElementById("trackName").textContent = tracks[trackIdx].name;
+    };
+    document.getElementById("muteTrack").onclick = e => {
+      muted = !muted;
+      e.target.textContent = muted ? "Unmute" : "Mute";
+    };
+
+    renderFilters();
+    renderCatalog();
+    setupLevel(1);
+    renderBlackjack(false);
+    renderFarkle();
+  </script>
+</body>
+</html>
+
